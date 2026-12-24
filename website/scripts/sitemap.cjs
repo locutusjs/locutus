@@ -3,7 +3,8 @@
 const { XMLBuilder } = require('fast-xml-parser')
 
 // Collect themed routes: alias stubs and static assets bypass template_locals.
-// This also respects real pages that win alias collisions (e.g. python/bisect/).
+// Hexo resolves themed routes after installing plain alias routes, so real pages
+// win collisions (e.g. python/bisect/). The output verifier guards that contract.
 const publicRoutes = new Set()
 hexo.extend.filter.register('before_generate', () => publicRoutes.clear())
 hexo.extend.filter.register('template_locals', function (locals) {

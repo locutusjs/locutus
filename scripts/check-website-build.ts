@@ -156,11 +156,12 @@ function checkSeoOutputs(htmlPaths: string[]): void {
     }
     const canonical = canonicals[0]?.match(/\bhref=["']([^"']+)["']/i)?.[1]
     const selfUrl = publicUrl(relativePath)
-    if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(head)) {
-      if (!canonical || canonical === selfUrl) {
+    const refresh = head.match(/<meta\b[^>]*http-equiv=["']refresh["'][^>]*>/i)?.[0]
+    if (refresh) {
+      const destination = refresh.match(/\bcontent=["'][^"']*;\s*url=([^"']+)["']/i)?.[1]
+      if (!canonical || canonical === selfUrl || destination !== canonical) {
         fail(`${relativePath} must canonicalize to its redirect destination`)
       }
-      requireIncludes(relativePath, head, `url=${canonical}`)
       redirects.push({ path: relativePath, target: canonical })
       continue
     }
@@ -235,7 +236,8 @@ function checkRedirectPage(relativePath: string, canonicalUrl: string): void {
 function main(): void {
   const htmlPaths = fs
     .readdirSync(publicDir, { recursive: true })
-    .filter((file) => file.endsWith('.html'))
+    .filter((file) => file.endsWith('.html') && fs.statSync(path.join(publicDir, file)).isFile())
+    .map((file) => file.split(path.sep).join('/'))
     .sort()
   checkTopLevelOutputs(htmlPaths)
   checkSeoOutputs(htmlPaths)
