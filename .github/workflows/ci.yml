@@ -15,7 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         node: ['^22.23.4', '^24.22.1', '^26.12.1']
-    runs-on: ubuntu-latest
+    # Drop this pin once the pinned Playwright supports Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
