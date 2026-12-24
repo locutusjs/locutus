@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /assets
+Sitemap: https://locutus.io/sitemap.xml
