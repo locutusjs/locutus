@@ -32,6 +32,8 @@ url: https://locutus.io
 root: /
 permalink: :year/:month/:title/
 permalink_defaults:
+pretty_urls:
+  trailing_index: false
 
 # Directory
 source_dir: source

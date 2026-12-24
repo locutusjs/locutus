@@ -2,9 +2,6 @@
     <% if (theme.plugins.fancybox) { %>
         <%- css('vendor/fancybox/jquery.fancybox') %>
     <% } %>
-    <% if (theme.plugins.google_analytics) { %>
-        <%- partial('plugin/google-analytics') %>
-    <% } %>
     <% if (theme.plugins.google_site_verification) { %>
         <meta name="google-site-verification" content="<%= theme.plugins.google_site_verification %>" />
     <% } %>

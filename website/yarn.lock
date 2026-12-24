@@ -1262,6 +1262,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "hexo-site@workspace:."
   dependencies:
+    fast-xml-parser: "npm:5.5.9"
     hexo: "npm:8.1.1"
     hexo-cli: "npm:4.3.2"
     hexo-deployer-git: "npm:4.0.0"
