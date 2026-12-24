@@ -197,3 +197,19 @@ LLMs log key learnings, progress, and next steps in one `### Iteration ${increme
   - `corepack yarn check`
 - Key learnings:
   - `sprintf` does not depend on JSON directly; the practical fix for the reported bundle shape is package-level tree-shaking metadata plus avoiding legacy unsafe code in modules that bundlers may conservatively traverse.
+
+### Iteration 162
+
+2026-12-24
+
+- **Area: Website**
+- Plan: Complete the Kevin-approved SEO maintenance handoff on `seo-basics` in Bosun's allocated `framework1/locutus-clone-1`; add sitemap/robots discovery, self-canonicals and remove dead UA tracking, including standalone 404.
+- Progress: Verified clean ownership, current main `c97d4a1520` and no overlapping open PR/fresh claim; unrelated draft #623 remains untouched. Compacted completed groups 1–160 in a separate documentation commit and preserved 161 individually.
+- Design: Inspected official `hexo-generator-sitemap` 3.0.1 source. Its model enumeration omits archives/pagination, duplicates the permalink-home page and invents lastmod dates; a small documented Hexo after_generate route filter needs less workaround code. Reuse full_url_for and pretty_urls.trailing_index=false across sitemap, canonical, OpenGraph and existing alias destinations; omit untrustworthy lastmod entirely.
+- Validation plan: Extend the existing production-output verifier for valid XML, unique complete real HTML URLs, exclusions, canonical/OpenGraph agreement and no UA loaders. Run a cold production build, full yarn check, isolated Chromium checks (home/language/category/case-sensitive function/alias/404 and pagination), council review and post-build Three Kings spar; resolve findings, revalidate and watch final-head PR CI.
+- Constraints: No package release, deployment, merge or issue comments. Parent retains Decide/card ownership and obtains the required independent approval after review.
+- Validation: `corepack yarn check` passed: 844 files / 2,182 tests passed, one existing skipped file/test. The complete `corepack yarn website:ci` passed with 927 canonical HTML URLs, 2,695 redirects and no UA across 3,623 HTML files; 32 tracked generated files and 12 new calendar artifacts were restored/retained separately from the SEO diff.
+- Output checks: Ten deliberate production-output corruptions were rejected (malformed XML, duplicate/missing/alias/404/nonexistent sitemap URLs, duplicate canonical, mismatched OpenGraph, UA in 404, missing robots sitemap). A separate per_page=2 build verified all 13 generated pagination pages self-canonicalize and occur in its 940-URL sitemap.
+- Browser: Seven page checks passed in isolated repository Playwright Chromium (`~/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome`): home, Go language/category, case-sensitive Index, the bisect category/alias collision, unpack redirect and 404; browser XML parsing passed, with zero UA requests. Owned static server PID 3056072 on 127.0.0.1:4179 was stopped; shared MCP browser remained untouched. Logs and scripts are retained in `.cache/seo-basics/`.
+- Key learnings: Declared aliases can collide with real categories (`python/bisect/`); use Hexo template_locals plus the completed route table to follow the resolved themed pages, rather than blindly exclude alias names. Reuse the website's already-patched XML parser as a pinned direct dependency for both XML serialization and validation; no new transitive library is introduced.
+- Review: Actual-diff council review (without posting) and Three Kings spar are next, followed by final validation and PR CI. The live site is unchanged until an independently approved merge/deploy.

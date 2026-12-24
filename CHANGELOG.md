@@ -25,6 +25,11 @@ Ideas that will be planned and find their way into a release at one point
 
 ## main
 
+### Website
+
+- Generate a sitemap of public HTML pages and advertise it in robots.txt; align canonical and OpenGraph URLs while preserving historic redirects.
+- Remove obsolete Universal Analytics tracking, including the standalone 404 page.
+
 ### Security
 
 - Require patched Node.js 22.23.4+ for CI and nightly parity, and 24.22.1+ for releases within their existing major lines.

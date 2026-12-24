@@ -9,6 +9,7 @@
     "server": "hexo server --open"
   },
   "dependencies": {
+    "fast-xml-parser": "5.5.9",
     "hexo": "8.1.1",
     "hexo-cli": "4.3.2",
     "hexo-deployer-git": "4.0.0",
