@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import Debug from 'debug'
 import YAML from 'js-yaml'
 import pMap from 'p-map'
@@ -146,7 +147,7 @@ class Util {
     if (!argv) {
       argv = []
     }
-    this.__src = path.dirname(path.dirname(new URL(import.meta.url).pathname))
+    this.__src = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
     this.__root = path.dirname(this.__src)
     this.__test = path.join(this.__root, 'test')
 

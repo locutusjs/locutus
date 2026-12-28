@@ -1,8 +1,17 @@
+import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import { Util } from '../../src/_util/util.ts'
 
 describe('util', function () {
+  describe('constructor', function () {
+    it('should resolve __src as a native filesystem path', function () {
+      const util = new Util()
+
+      expect(util.__src).toEqual(fileURLToPath(new URL('../../src', import.meta.url)))
+    })
+  })
+
   describe('_load', function () {
     it('should parse array_change_key_case correctly', async function () {
       const util = new Util()
