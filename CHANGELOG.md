@@ -25,6 +25,10 @@ Ideas that will be planned and find their way into a release at one point
 
 ## main
 
+### Fixes
+
+- Fixed `php/info/version_compare` to return booleans for PHP's `==` and `!=` operators.
+
 ### Website
 
 - Generate a sitemap of public HTML pages and advertise it in robots.txt; align canonical and OpenGraph URLs while preserving historic redirects.

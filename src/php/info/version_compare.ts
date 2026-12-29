@@ -7,6 +7,7 @@ export function version_compare(v1: string, v2: string, operator?: string): numb
   //      improved by: Brett Zamir (https://brett-zamir.me)
   //      improved by: Scott Baker
   //      improved by: Theriault (https://github.com/Theriault)
+  //      bugfixed by: Sense-Uesugi (https://github.com/Sense-Uesugi)
   //        example 1: version_compare('8.2.5rc', '8.2.5a')
   //        returns 1: 1
   //        example 2: version_compare('8.2.50', '8.2.52', '<')
@@ -15,6 +16,14 @@ export function version_compare(v1: string, v2: string, operator?: string): numb
   //        returns 3: -1
   //        example 4: version_compare('4.1.0.52','4.01.0.51')
   //        returns 4: 1
+  //        example 5: version_compare('1.0', '1.0', '==')
+  //        returns 5: true
+  //        example 6: version_compare('1.0', '1.1', '==')
+  //        returns 6: false
+  //        example 7: version_compare('1.0', '1.0', '!=')
+  //        returns 7: false
+  //        example 8: version_compare('1.0', '1.1', '!=')
+  //        returns 8: true
 
   // Important: compare must be initialized at 0.
   let compare = 0
@@ -99,11 +108,13 @@ export function version_compare(v1: string, v2: string, operator?: string): numb
     case 'le':
       return compare <= 0
     case '===':
+    case '==':
     case '=':
     case 'eq':
       return compare === 0
     case '<>':
     case '!==':
+    case '!=':
     case 'ne':
       return compare !== 0
     case '':
